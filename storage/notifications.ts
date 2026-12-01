@@ -1,5 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 
 Notifications.setNotificationHandler({
     handleNotification: async () => ({
@@ -12,8 +13,13 @@ Notifications.setNotificationHandler({
 });
 
 export async function zadejOpravneni(): Promise<boolean> {
-    const { status } = await Notifications.requestPermissionsAsync();
-    return status === 'granted';
+    if (Platform.OS === 'web') return false; // plánované notifikace na webu nejsou podporované
+    try {
+        const { status } = await Notifications.requestPermissionsAsync();
+        return status === 'granted';
+    } catch {
+        return false;
+    }
 }
 
 export async function zaznamenajAktivitu(): Promise<void> {
@@ -40,5 +46,6 @@ export async function naplanovNotifikaci(): Promise<void> {
 }
 
 export async function zrusNotifikaci(): Promise<void> {
+    if (Platform.OS === 'web') return;
     await Notifications.cancelAllScheduledNotificationsAsync();
 }

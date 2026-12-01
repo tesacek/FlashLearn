@@ -13,9 +13,7 @@ export default function NewDeckScreen() {
     }
 
     function upravKarticku(index: number, strana: 'predni' | 'zadni', hodnota: string) {
-        const nove = [...karticky];
-        nove[index][strana] = hodnota;
-        setKarticky(nove);
+        setKarticky(karticky.map((k, i) => (i === index ? { ...k, [strana]: hodnota } : k)));
     }
 
     async function uloz() {
@@ -31,8 +29,8 @@ export default function NewDeckScreen() {
         const stare = await nactiBalicky();
         const novyBalicek = {
             id: Date.now().toString(),
-            nazev: nazev,
-            karticky: vyplnene.map((k, i) => ({ id: i.toString(), predni: k.predni, zadni: k.zadni })),
+            nazev: nazev.trim(),
+            karticky: vyplnene.map((k, i) => ({ id: i.toString(), predni: k.predni.trim(), zadni: k.zadni.trim() })),
         };
         await ulozBalicky([...stare, novyBalicek]);
         router.back();

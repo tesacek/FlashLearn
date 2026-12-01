@@ -20,9 +20,7 @@ export type Vysledek = {
 };
 
 export async function nactiBalicky(): Promise<Balicek[]> {
-    const data = await AsyncStorage.getItem('balicky');
-    if (data === null) return [];
-    return JSON.parse(data);
+    return nactiJson<Balicek[]>('balicky', []);
 }
 
 export async function ulozBalicky(balicky: Balicek[]): Promise<void> {
@@ -36,14 +34,21 @@ export async function smazBalicek(id: string): Promise<void> {
 }
 
 export async function ulozVysledek(vysledek: Vysledek): Promise<void> {
-    const data = await AsyncStorage.getItem('vysledky');
-    const vysledky: Vysledek[] = data ? JSON.parse(data) : [];
+    const vysledky = await nactiVysledky();
     vysledky.push(vysledek);
     await AsyncStorage.setItem('vysledky', JSON.stringify(vysledky));
 }
 
 export async function nactiVysledky(): Promise<Vysledek[]> {
-    const data = await AsyncStorage.getItem('vysledky');
-    if (data === null) return [];
-    return JSON.parse(data);
+    return nactiJson<Vysledek[]>('vysledky', []);
+}
+
+// Poškozená nebo chybějící data nesmí shodit aplikaci, vrátíme výchozí hodnotu
+async function nactiJson<T>(klic: string, vychozi: T): Promise<T> {
+    try {
+        const data = await AsyncStorage.getItem(klic);
+        return data === null ? vychozi : (JSON.parse(data) as T);
+    } catch {
+        return vychozi;
+    }
 }
