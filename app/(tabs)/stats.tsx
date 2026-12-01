@@ -36,7 +36,7 @@ export default function StatsScreen() {
                     <Text style={styles.boxCislo}>{uspesnost}%</Text>
                 </View>
                 <View style={styles.box}>
-                    <Text style={styles.boxLabel}>Sessions</Text>
+                    <Text style={styles.boxLabel}>Procvičení</Text>
                     <Text style={styles.boxCislo}>{vysledky.length}</Text>
                 </View>
             </View>

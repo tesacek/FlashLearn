@@ -19,7 +19,7 @@ export default function EditDeckScreen() {
                 setKarticky(nalezeny.karticky);
             }
         });
-    }, []);
+    }, [id]);
 
     async function uloz() {
         if (!balicek) return;

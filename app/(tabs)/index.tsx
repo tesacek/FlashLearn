@@ -65,8 +65,6 @@ const styles = StyleSheet.create({
   nadpis: { fontSize: 28, fontWeight: 'bold', color: '#1F2937' },
   tlacitko: { backgroundColor: '#4F46E5', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
   tlacitkoText: { color: '#fff', fontSize: 14, fontWeight: '500' },
-  aiBtn: { backgroundColor: '#EEF2FF', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
-  aiText: { color: '#4F46E5', fontSize: 14, fontWeight: '500' },
   podnadpis: { fontSize: 18, color: '#6B7280', marginBottom: 16 },
   karta: { backgroundColor: '#F3F4F6', padding: 16, borderRadius: 16, marginBottom: 12, flexDirection: 'row', alignItems: 'center' },
   kartaNazev: { fontSize: 16, fontWeight: 'bold', color: '#1F2937' },
