@@ -58,3 +58,7 @@ Pak naskenuj QR kód v Expo Go, nebo zmáčkni `i` (iOS simulátor), `a` (Androi
 Tomáš Kubíček · [GitHub](https://github.com/tesacek) · [LinkedIn](https://www.linkedin.com/in/tom%C3%A1%C5%A1-kub%C3%AD%C4%8Dek-bb9385278)
 
 Aplikaci jsem stavěl s pomocí AI nástrojů. Návrh, rozhodnutí a testování jsou moje.
+
+## Licence
+
+[MIT](LICENSE)
